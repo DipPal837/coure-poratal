@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>About Us - Online Course Portal</title>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+	<style>
+		body.light-mode h1,
+		body.light-mode h2 {
+			color: #156064 !important;
+			text-shadow: none !important;
+		}
+		body.light-mode .about-container {
+			background: linear-gradient(120deg, #f7fafd 0%, #e6f7ff 100%);
+			color: #222;
+		}
+		body.light-mode .back-btn {
+			background: #c3ec52;
+			color: #222;
+			box-shadow: 0 2px 8px #c3ec5255;
+		}
+		body.light-mode .back-btn:hover {
+			background: #222;
+			color: #c3ec52;
+		}
+		body.light-mode .section {
+			background: #fff;
+			color: #222;
+			box-shadow: 0 2px 12px #c3ec5211;
+		}
+		body.light-mode .branding span {
+			color: #156064 !important;
+		}
+		.theme-toggle-btn {
+			position: fixed;
+			top: 18px;
+			right: 32px;
+			background: #fff;
+			color: #00e0ff;
+			border: none;
+			border-radius: 50px;
+			padding: 8px 18px;
+			font-size: 1.1rem;
+			font-weight: 600;
+			cursor: pointer;
+			box-shadow: 0 0 8px #00e0ff33;
+			transition: background 0.2s, color 0.2s;
+			z-index: 10;
+		}
+		.theme-toggle-btn:hover {
+			background: #00e0ff;
+			color: #fff;
+		}
+		/* Entrance animation for hero section */
+		.hero-section {
+			animation: heroFadeIn 1.2s cubic-bezier(.4,0,.2,1);
+		}
+		@keyframes heroFadeIn {
+			from { opacity: 0; transform: translateY(-40px) scale(0.98); }
+			to { opacity: 1; transform: none; }
+		}
+		/* Branding bounce animation */
+		.branding {
+			animation: brandingBounce 1.2s cubic-bezier(.4,0,.2,1);
+		}
+		@keyframes brandingBounce {
+			0% { transform: scale(0.9); }
+			60% { transform: scale(1.08); }
+			80% { transform: scale(0.98); }
+			100% { transform: scale(1); }
+		}
+		/* Button hover pulse */
+		.back-btn {
+			transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
+		}
+		.back-btn:hover {
+			background: #000;
+			color: #00e0ff;
+			box-shadow: 0 0 18px #00e0ff99;
+			transform: scale(1.07);
+		}
+		/* Section fade-in animation */
+		.section {
+			opacity: 0;
+			transform: translateY(30px);
+			animation: sectionFadeIn 1.1s cubic-bezier(.4,0,.2,1) forwards;
+		}
+		.section:nth-child(2) { animation-delay: 0.2s; }
+		.section:nth-child(3) { animation-delay: 0.4s; }
+		.section:nth-child(4) { animation-delay: 0.6s; }
+		@keyframes sectionFadeIn {
+			to { opacity: 1; transform: none; }
+		}
+		html {
+			scroll-behavior: smooth;
+		}
+		body {
+			background: linear-gradient(270deg, #001f1f, #00e0ff, #00ff99, #001f1f);
+			background-size: 600% 600%;
+			animation: gradientMove 12s ease-in-out infinite;
+			color: #fff;
+			font-family: 'Segoe UI', sans-serif;
+			min-height: 100vh;
+			margin: 0;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: flex-start;
+			transition: background 0.3s, color 0.3s;
+		}
+		body.light-mode {
+			background: linear-gradient(270deg, #f4f4f4, #d9faff, #ffffff, #e6f7ff);
+			background-size: 600% 600%;
+			animation: gradientMove 20s ease infinite;
+			color: #222;
+		}
+		
+		@keyframes gradientMove {
+			0% {background-position:0% 50%;}
+			50% {background-position:100% 50%;}
+			100% {background-position:0% 50%;}
+		}
+		
+		.about-container {
+			max-width: 900px;
+			width: 96vw;
+			margin: 48px auto 0 auto;
+			background: linear-gradient(120deg, #001f1f 0%, #00e0ff 100%);
+			color: #fff;
+			transition: background 0.3s, color 0.3s;
+		body.light-mode .about-container {
+			background: linear-gradient(120deg, #f7fafd 0%, #e6f7ff 100%);
+			color: #222;
+			box-shadow: 0 8px 48px #c3ec52aa, 0 1.5px 0 #c3ec5222, 0 0 0 6px #c3ec5222;
+			border-radius: 32px;
+			border: 2.5px solid transparent;
+			background-clip: padding-box;
+			backdrop-filter: blur(12px) saturate(1.2);
+			-webkit-backdrop-filter: blur(12px) saturate(1.2);
+			border-image: linear-gradient(120deg, #c3ec52 10%, #fff 90%) 1;
+			transition: background 0.3s, box-shadow 0.3s, border-image 0.3s;
+		}
+			border-radius: 32px;
+			box-shadow: 0 8px 48px #00e0ff55, 0 1.5px 0 #00e0ff22;
+			padding: 40px 24px 32px 24px;
+			position: relative;
+			animation: fadeIn 1.2s cubic-bezier(.4,0,.2,1);
+		}
+		@keyframes fadeIn {
+			from { opacity: 0; transform: translateY(40px); }
+			to { opacity: 1; transform: none; }
+		}
+		h1 {
+			color: #00e0ff;
+			text-align: center;
+			margin-bottom: 32px;
+			font-size: 2.3rem;
+			letter-spacing: 1px;
+			font-weight: 700;
+		}
+		h2 {
+			color: #00ff99;
+			margin-top: 36px;
+			font-size: 1.5rem;
+			font-weight: 600;
+		}
+		.section {
+			margin-bottom: 36px;
+			padding-bottom: 18px;
+			border-bottom: 1px solid #e0e0e0;
+		}
+		.section:last-child {
+			border-bottom: none;
+		}
+		.how-to-use ul {
+			margin: 18px 0 0 0;
+			padding: 0 0 0 18px;
+			font-size: 1.08rem;
+		}
+		.how-to-use ul li {
+			margin-bottom: 10px;
+		}
+		.back-btn {
+			display: block;
+			margin: 32px 0 0 24px;
+			padding: 12px 28px 12px 18px;
+			background: #00e0ff;
+			color: #000;
+			font-weight: 700;
+			border: none;
+			border-radius: 8px;
+			font-size: 1.1rem;
+			box-shadow: 0 2px 8px #00e0ff55;
+			cursor: pointer;
+			transition: background 0.2s, color 0.2s;
+		}
+		.back-btn:hover {
+			background: #000;
+			color: #00e0ff;
+		}
+		@media (max-width: 900px) {
+			.about-container {
+				padding: 18px 2vw;
+			}
+			h1 {
+				font-size: 2rem;
+			}
+		}
+		@media (max-width: 600px) {
+			.about-container {
+				padding: 8px 2vw;
+				border-radius: 12px;
+			}
+			h1 {
+				font-size: 1.3rem;
+			}
+			h2 {
+				font-size: 1.1rem;
+			}
+		}
+	</style>
+</head>
+<body>
+	<button class="theme-toggle-btn" id="themeToggleBtn"><i id="themeIcon" class="fa-solid fa-moon"></i></button>
+	<script>
+		// Theme toggle logic with icon
+		const themeToggleBtn = document.getElementById('themeToggleBtn');
+		const themeIcon = document.getElementById('themeIcon');
+		function setTheme(mode) {
+			document.body.classList.toggle('light-mode', mode === 'light');
+			localStorage.setItem('aboutTheme', mode);
+			themeIcon.className = mode === 'light' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+		}
+		themeToggleBtn.addEventListener('click', () => {
+			const isLight = document.body.classList.contains('light-mode');
+			setTheme(isLight ? 'dark' : 'light');
+		});
+		// On load, set theme from localStorage
+		window.addEventListener('DOMContentLoaded', () => {
+			const saved = localStorage.getItem('aboutTheme');
+			setTheme(saved === 'light' ? 'light' : 'dark');
+		});
+	</script>
+	   <div id="loadingSpinner" style="position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;z-index:9999;">
+		   <div style="display:flex;flex-direction:column;align-items:center;gap:18px;">
+			   <div class="spinner-multi">
+				   <div class="spinner-dot spinner-dot1"></div>
+				   <div class="spinner-dot spinner-dot2"></div>
+				   <div class="spinner-dot spinner-dot3"></div>
+				   <div class="spinner-dot spinner-dot4"></div>
+			   </div>
+			   <span style="color:#fff;font-size:1.15rem;letter-spacing:1px;">Loading NeoLearn...</span>
+		   </div>
+	   </div>
+
+...existing code...
+    <style>
+		.spinner-multi {
+			display: flex;
+			gap: 16px;
+			align-items: center;
+			justify-content: center;
+		}
+		.spinner-dot {
+			width: 18px;
+			height: 18px;
+			border-radius: 50%;
+			background: linear-gradient(120deg, #00e0ff 60%, #00ff99 100%);
+			box-shadow: 0 0 8px #00e0ff99;
+			animation: bounce 1.2s infinite;
+		}
+		.spinner-dot1 { animation-delay: 0s; }
+		.spinner-dot2 { animation-delay: 0.2s; }
+		.spinner-dot3 { animation-delay: 0.4s; }
+		.spinner-dot4 { animation-delay: 0.6s; }
+		@keyframes bounce {
+			0%, 100% { transform: translateY(0); }
+			50% { transform: translateY(-18px); }
+		}
+        </style>
+	<div class="about-container">
+        <style>
+		@keyframes spin {
+			0% { transform: rotate(0deg); }
+			100% { transform: rotate(360deg); }
+		}
+        </style>
+        <button class="back-btn" onclick="window.location.href='main.html'">
+			<i class="fa-solid fa-arrow-left"></i> <i class="fa-solid fa-house"></i> Back
+		</button>
+			<section class="hero-section" style="padding:32px 0 18px 0; position:relative;">
+				<div class="branding" style="position:absolute; top:18px; left:32px; display:flex; align-items:center; gap:12px;">
+					<span style="font-size:2.2rem; color:#00e0ff;"><i class="fa-solid fa-graduation-cap"></i></span>
+					<span style="font-size:1.5rem; font-weight:700; color:#00ff99; letter-spacing:1px;">NeoLearn</span>
+				</div>
+				
+			</section>
+        
+		<h1>About Us</h1>
+		<div class="section project-details">
+			<h2>Project Details</h2>
+			<ul>
+				<li>This Online Course Portal is a demo project for learning and managing online courses.</li>
+				<li>Features include authentication, registration, course browsing, add-to-cart, and profile management.</li>
+				<li>Built with HTML, CSS, and JavaScript.</li>
+				<li>User and cart data are stored in localStorage for demonstration purposes.</li>
+				<li>Fully responsive for mobile, tablet, and desktop devices.</li>
+			</ul>
+		</div>
+		<div class="section how-to-use">
+			   <h2>How to Use This Project</h2>
+			   <ul>
+				   <li>Register or sign in using your email and password.</li>
+				   <li>Browse available courses and add them to your cart.</li>
+				   <li>View your cart, enroll in courses, and manage your profile.</li>
+				   <li>Use the search bar to quickly find courses.</li>
+				   <li>Try out dark/light mode and responsive features.</li>
+			   </ul>
+		   </div>
+
+		   <!-- Contact Section: now placed after How to Use -->
+		   <section id="contact-team" class="section contact-team" style="margin-top:48px;">
+			   <h2 style="text-align:center; color:#00e0ff; margin-bottom:24px; font-size:2rem; letter-spacing:1px; font-weight:700;">Contact the Team</h2>
+			   <div class="team-list">
+				   <div class="team-member">
+					   <div class="team-photo-wrap">
+						   <img src="https://avatars.githubusercontent.com/u/122325812?v=4" alt="Dip Pal" class="team-photo" />
+					   </div>
+					   <h3 class="team-name">Dip Pal</h3>
+					   <div class="team-info"><i class="fa-solid fa-phone"></i> <span>9876543210</span></div>
+					   <div class="team-info"><i class="fa-solid fa-envelope"></i> <span>dippal@gmail.com</span></div>
+					   <div class="social-links">
+						   <a href="https://www.linkedin.com/in/dip-pal" target="_blank" title="LinkedIn" class="social-link linkedin"><i class="fab fa-linkedin"></i></a>
+						   <a href="https://github.com/dippal" target="_blank" title="GitHub" class="social-link github"><i class="fab fa-github"></i></a>
+						   <a href="https://facebook.com/dip.pal" target="_blank" title="Facebook" class="social-link facebook"><i class="fab fa-facebook"></i></a>
+						   <a href="https://instagram.com/dip_pal" target="_blank" title="Instagram" class="social-link instagram"><i class="fab fa-instagram"></i></a>
+					   </div>
+				   </div>
+				   <div class="team-member">
+					   <div class="team-photo-wrap">
+						   <img src="https://avatars.githubusercontent.com/u/122325813?v=4" alt="Pritam Kr Modak" class="team-photo" />
+					   </div>
+					   <h3 class="team-name">Pritam Kr Modak</h3>
+					   <div class="team-info"><i class="fa-solid fa-phone"></i> <span>9876543211</span></div>
+					   <div class="team-info"><i class="fa-solid fa-envelope"></i> <span>pritamkrmodak@gmail.com</span></div>
+					   <div class="social-links">
+						   <a href="https://www.linkedin.com/in/pritam-kr-modak" target="_blank" title="LinkedIn" class="social-link linkedin"><i class="fab fa-linkedin"></i></a>
+						   <a href="https://github.com/pritamkrmodak" target="_blank" title="GitHub" class="social-link github"><i class="fab fa-github"></i></a>
+						   <a href="https://facebook.com/pritamkrmodak" target="_blank" title="Facebook" class="social-link facebook"><i class="fab fa-facebook"></i></a>
+						   <a href="https://instagram.com/pritamkrmodak" target="_blank" title="Instagram" class="social-link instagram"><i class="fab fa-instagram"></i></a>
+					   </div>
+				   </div>
+			   </div>
+		   </section>
+		   <style>
+		   .team-list {
+			   display: flex;
+			   flex-wrap: wrap;
+			   gap: 32px;
+			   justify-content: center;
+			   align-items: stretch;
+		   }
+		   .team-member {
+			   background: linear-gradient(135deg,#e6f7ff 70%,#fff 100%);
+			   border-radius: 22px;
+			   padding: 32px 24px 24px 24px;
+			   min-width: 220px;
+			   max-width: 320px;
+			   box-shadow: 0 0 18px #00e0ff33;
+			   color: #222;
+			   text-align: center;
+			   border: 2px solid #00e0ff;
+			   display: flex;
+			   flex-direction: column;
+			   align-items: center;
+			   transition: transform 0.2s, box-shadow 0.2s;
+			   position: relative;
+		   }
+		   .team-member:hover {
+			   transform: translateY(-8px) scale(1.04);
+			   box-shadow: 0 8px 32px #00e0ff66;
+			   border-color: #00ff99;
+		   }
+		   .team-photo-wrap {
+			   width: 90px;
+			   height: 90px;
+			   border-radius: 50%;
+			   overflow: hidden;
+			   margin-bottom: 14px;
+			   box-shadow: 0 0 12px #00e0ff44;
+			   border: 2.5px solid #00e0ff;
+			   background: #fff;
+			   display: flex;
+			   align-items: center;
+			   justify-content: center;
+		   }
+		   .team-photo {
+			   width: 100%;
+			   height: 100%;
+			   object-fit: cover;
+			   border-radius: 50%;
+		   }
+		   .team-name {
+			   color: #00e0ff;
+			   margin-bottom: 10px;
+			   font-size: 1.25rem;
+			   font-weight: 700;
+			   letter-spacing: 1px;
+		   }
+		   .team-info {
+			   margin-bottom: 8px;
+			   font-size: 1rem;
+			   color: #156064;
+			   display: flex;
+			   align-items: center;
+			   gap: 8px;
+			   justify-content: center;
+		   }
+		   .social-links {
+			   margin-top: 12px;
+			   display: flex;
+			   gap: 18px;
+			   justify-content: center;
+		   }
+		   .social-link {
+			   font-size: 1.3rem;
+			   color: #00e0ff;
+			   background: #e6f7ff;
+			   border-radius: 50%;
+			   padding: 8px;
+			   transition: background 0.2s, color 0.2s, transform 0.2s;
+			   box-shadow: 0 0 8px #00e0ff22;
+			   display: flex;
+			   align-items: center;
+			   justify-content: center;
+		   }
+		   .social-link:hover {
+			   background: #00e0ff;
+			   color: #fff;
+			   transform: scale(1.15);
+		   }
+		   .social-link.linkedin:hover { background: #0077b5; }
+		   .social-link.github:hover { background: #333; }
+		   .social-link.facebook:hover { background: #1877f3; }
+		   .social-link.instagram:hover { background: #e4405f; }
+		   @media (max-width: 900px) {
+			   .team-list {
+				   gap: 18px;
+			   }
+			   .team-member {
+				   min-width: 180px;
+				   max-width: 260px;
+				   padding: 24px 12px 18px 12px;
+			   }
+			   .team-photo-wrap {
+				   width: 70px;
+				   height: 70px;
+			   }
+			   .team-name {
+				   font-size: 1.1rem;
+			   }
+		   }
+		   @media (max-width: 600px) {
+			   .team-list {
+				   flex-direction: column;
+				   gap: 16px;
+				   align-items: center;
+			   }
+			   .team-member {
+				   min-width: 90vw;
+				   max-width: 98vw;
+				   padding: 18px 6vw 14px 6vw;
+			   }
+			   .team-photo-wrap {
+				   width: 54px;
+				   height: 54px;
+			   }
+			   .team-name {
+				   font-size: 1rem;
+			   }
+		   }
+		   </style>
+	</div>
+</body>
+</body>
+</html>
+<script>
+	// Hide loading spinner after 1 second
+	window.addEventListener('DOMContentLoaded', function() {
+		setTimeout(function() {
+			var spinner = document.getElementById('loadingSpinner');
+			if (spinner) spinner.style.display = 'none';
+		}, 1000);
+	});
+</script>
+</html>

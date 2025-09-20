@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Course Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="main.css" />
+
+        
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav>
+        <div class="brand-toggle-wrap" style="display: flex; align-items: center; gap: 16px;">
+            <div class="brand"><i class="fa-solid fa-graduation-cap"></i> NeoLearn</div>
+            <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#video-section">Video</a></li>
+            <li><a href="about-us.html">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <i id="openMenu" class="fa-solid fa-bars menu-icon" aria-label="Open menu"></i>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+        <button id="closeMenu" class="close-btn" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+        <a href="#home" class="mm-link">Home</a>
+        <a href="#courses" class="mm-link">Courses</a>
+        <a href="#testimonials" class="mm-link">Testimonials</a>
+        <a href="#video-section" class="mm-link">Video</a>
+        <a href="about-us.html" class="mm-link">About Us</a>
+        <a href="#contact" class="mm-link">Contact</a>
+        <div class="menu-footer">
+            <span>Theme</span>
+            <button id="themeToggleMobile" class="theme-toggle" aria-label="Toggle theme from menu">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <div class="hero-text">
+            <h1>Upgrade your skills with hands‑on courses</h1>
+            <p>Join thousands of learners building careers in Web Dev, Data Science, and more. Learn at your pace with
+                real projects.</p>
+            <a href="#courses" class="cta-btn">Explore Courses</a>
+            <p class="muted" style="margin-top:10px">No credit card required. Cancel anytime.</p>
+        </div>
+
+        <div class="card2 login-box">
+            <h2><i class="fa-solid fa-right-to-bracket"></i> Login</h2>
+
+
+            <form id="loginForm" autocomplete="off">
+                <div class="input-box">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="you@example.com" required />
+                    <div id="emailSuggest" style="position:relative;"></div>
+                </div>
+                <div class="input-box">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required />
+                    <button type="button" id="togglePassword" aria-label="Show/Hide password"><i
+                            class="fa-regular fa-eye"></i></button>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <label style="display: flex; align-items: center; font-size: 0.95rem; color: #cde;">
+                        <input type="checkbox" id="rememberMe" style="margin-right: 6px; accent-color: #00e0ff;">
+                        Remember me
+                    </label>
+
+
+                    <a href="#" id="forgotPasswordLink"
+                        style="color: #00e0ff; font-size: 0.95rem; text-decoration: underline;">Forgot password?</a>
+                </div>
+
+
+                <button type="submit">Sign In</button>
+                <div style="margin: 18px 0; text-align: center;">
+                    <div id="g_id_onload" data-client_id="YOUR_GOOGLE_CLIENT_ID" data-context="signin"
+                        data-ux_mode="popup" data-callback="handleGoogleSignIn" data-auto_prompt="false">
+                    </div>
+                    <div class="g_id_signin" data-type="standard" data-shape="pill" data-theme="outline"
+                        data-text="sign_in_with" data-size="large" data-logo_alignment="left">
+                    </div>
+
+
+                </div>
+                <p class="register">New here? <a href="#contact" id="openRegister">Create an account</a></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- COURSES -->
+    <section id="courses" class="courses">
+        <h2>Popular Courses</h2>
+        <div class="courses-grid">
+            <article class="course-card">
+                <h3><i class="fa-solid fa-code"></i> Full‑Stack Web Development</h3>
+                <p>Build modern apps with HTML, CSS, JavaScript, Node.js, Express, and MongoDB. Includes real projects.
+                </p>
+                <a href="#" class="btn enroll-btn">Enroll Now</a>
+            </article>
+            <article class="course-card">
+                <h3><i class="fa-solid fa-database"></i> Data Science Basics</h3>
+                <p>Learn Python, data wrangling, and visualization to make data‑driven decisions.</p>
+                <a href="#" class="btn enroll-btn">Enroll Now</a>
+            </article>
+            <article class="course-card">
+                <h3><i class="fa-solid fa-shield-halved"></i> Ethical Hacking 101</h3>
+                <p>Understand security fundamentals, reconnaissance, and safe penetration testing practices.</p>
+                <a href="#" class="btn enroll-btn">Enroll Now</a>
+            </article>
+            <article class="course-card">
+                <h3><i class="fa-solid fa-cloud-sun"></i> Build a Weather App</h3>
+                <p>Use APIs, async JS, and UI/UX best practices to create a polished weather dashboard.</p>
+                <a href="#" class="btn enroll-btn">Enroll Now</a>
+            </article>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+        <h2>What learners say</h2>
+        <div class="testimonial-container">
+            <div class="testimonial">
+                <p>“Crystal‑clear lessons and practical projects. I landed an internship within 2 months.”</p>
+                <div class="author">— Ravi, BCA Student</div>
+            </div>
+            <div class="testimonial">
+                <p>“The video modules and mentor support are top‑notch. Highly recommended!”</p>
+                <div class="author">— Ananya, Aspiring Data Analyst</div>
+            </div>
+            <div class="testimonial">
+                <p>“Loved the dark/light theme and clean UI. The content is organized perfectly.”</p>
+                <div class="author">— Soumen, Frontend Learner</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEO SECTION -->
+    <section id="video-section">
+        <h2>Watch a quick walkthrough</h2>
+        <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/5MgBikgcWnY" title="Intro Video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <h2 style="color:#00e0ff; margin-bottom: 20px; font-size: 2rem; text-align:center;">Get in touch</h2>
+        <form id="contactForm" class="contact-form" autocomplete="off">
+            <div class="row">
+                <div>
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" placeholder="First Name...." required />
+                </div>
+                <div>
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" placeholder="Last Name...." required />
+                </div>
+            </div>
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="you@example.com" required />
+
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Tell us what you need…" required></textarea>
+
+            <button class="btn" type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <svg class="wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none"
+            height="80">
+            <path fill="#00e0ff" fill-opacity="0.15"
+                d="M0,64L48,69.3C96,75,192,85,288,85.3C384,85,480,75,576,58.7C672,43,768,21,864,16C960,11,1056,21,1152,32C1248,43,1344,53,1392,58.7L1440,64L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z">
+            </path>
+        </svg>
+
+        <div class="footer-content">
+            <div class="footer-brand"><i class="fa-solid fa-graduation-cap"></i> NeoLearn</div>
+            <p>Learn. Build. Grow. Start your journey today.</p>
+            <div class="social-icons">
+                <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+            <p style="margin-top: 12px; font-size: 12px;" class="muted">© <span id="year"></span> NeoLearn. All rights
+                reserved.</p>
+        </div>
+    </footer>
+
+    <!-- FAB (Back to top) -->
+    <button id="backToTop" class="fab" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <!-- Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Registration Modal (hidden by default) -->
+    <!-- Registration OTP Confirmation Modal (hidden by default) -->
+    <div id="registerOtpModal"
+        style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.7); z-index:2010; align-items:center; justify-content:center;">
+        <form id="registerOtpForm"
+            style="background:linear-gradient(135deg,#fff 60%,#e6f7ff 100%); box-shadow:0 0 30px #00e0ff33; padding:36px 28px; border-radius:18px; max-width:400px; margin:auto; border:2px solid #00e0ff; position:relative;">
+            <h2
+                style="color:#00e0ff; text-align:center; margin-bottom:18px; font-size:2rem; font-weight:600; letter-spacing:1px;">
+                Confirm Your Email</h2>
+            <div id="registerOtpAlert"
+                style="display:none; background:#ffeaea; color:#d32f2f; border:1px solid #d32f2f; border-radius:8px; padding:10px 16px; margin-bottom:14px; text-align:center; font-weight:500;">
+            </div>
+            <div class="input-box">
+                <label for="registerOtpInput" style="color:#156064; font-weight:500;">Enter OTP (check your
+                    email)</label>
+                <input type="text" id="registerOtpInput" maxlength="6" required
+                    style="background:#f7fafd; color:#222; border:1px solid #cce7f7;" />
+            </div>
+            <button type="submit"
+                style="margin-top:14px; width:100%; background:#00e0ff; color:#000; font-weight:600; border-radius:8px; padding:12px; font-size:1.1rem;">Confirm
+                & Register</button>
+            <button type="button" id="closeRegisterOtp"
+                style="margin-top:14px; background:#00e0ff; color:#000; width:100%; border-radius:8px; padding:10px;">Cancel</button>
+        </form>
+    </div>
+    <!-- Enroll Modal (hidden by default) -->
+    <div id="enrollModal"
+        style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.7); z-index:2200; align-items:center; justify-content:center;">
+        <form id="enrollForm"
+            style="background:#222; padding:30px; border-radius:12px; max-width:350px; margin:auto; display:block;">
+            <h2 style="color:#00e0ff;">Login to Enroll</h2>
+            <div class="input-box">
+                <label for="enrollEmail">Email</label>
+                <input type="email" id="enrollEmail" required />
+            </div>
+            <div class="input-box">
+                <label for="enrollPassword">Password</label>
+                <input type="password" id="enrollPassword" required />
+            </div>
+            <button type="submit" style="margin-top:10px;">Login & Enroll</button>
+            <button type="button" id="closeEnroll"
+                style="margin-top:10px; background:#00e0ff; color:#000;">Cancel</button>
+        </form>
+    </div>
+    <!-- Forgot Password Modal (hidden by default) -->
+    <div id="forgotModal"
+        style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.7); z-index:2100; align-items:center; justify-content:center;">
+        <form id="forgotForm"
+            style="background:linear-gradient(135deg,#fff 60%,#e6f7ff 100%); box-shadow:0 0 30px #00e0ff33; padding:36px 28px; border-radius:18px; max-width:400px; margin:auto; display:block; border:2px solid #00e0ff; position:relative;">
+            <h2
+                style="color:#00e0ff; text-align:center; margin-bottom:18px; font-size:2rem; font-weight:600; letter-spacing:1px;">
+                Forgot Password</h2>
+            <div id="forgotAlert"
+                style="display:none; background:#ffeaea; color:#d32f2f; border:1px solid #d32f2f; border-radius:8px; padding:10px 16px; margin-bottom:14px; text-align:center; font-weight:500;">
+            </div>
+            <div id="forgotStepEmail">
+                <div class="input-box">
+                    <label for="forgotEmail" style="color:#156064; font-weight:500;">Enter your registered email</label>
+                    <input type="email" id="forgotEmail" required
+                        style="background:#f7fafd; color:#222; border:1px solid #cce7f7;" />
+                </div>
+                <button type="button" id="getOtpBtn"
+                    style="margin-top:14px; width:100%; background:#00e0ff; color:#000; font-weight:600; border-radius:8px; padding:12px; font-size:1.1rem;">Get
+                    OTP</button>
+            </div>
+            <div id="forgotStepOtp" style="display:none;">
+                <div class="input-box">
+                    <label for="otpInput" style="color:#156064; font-weight:500;">Enter OTP (check your email)</label>
+                    <input type="text" id="otpInput" maxlength="6" required
+                        style="background:#f7fafd; color:#222; border:1px solid #cce7f7;" />
+                </div>
+                <button type="button" id="verifyOtpBtn"
+                    style="margin-top:14px; width:100%; background:#00e0ff; color:#000; font-weight:600; border-radius:8px; padding:12px; font-size:1.1rem;">Verify
+                    OTP</button>
+            </div>
+            <div id="forgotStepReset" style="display:none;">
+                <div class="input-box">
+                    <label for="newPassword" style="color:#156064; font-weight:500;">New Password</label>
+                    <input type="password" id="newPassword" required
+                        style="background:#f7fafd; color:#222; border:1px solid #cce7f7;" />
+                </div>
+                <div class="input-box">
+                    <label for="confirmPassword" style="color:#156064; font-weight:500;">Confirm Password</label>
+                    <input type="password" id="confirmPassword" required
+                        style="background:#f7fafd; color:#222; border:1px solid #cce7f7;" />
+                </div>
+                <button type="button" id="changePasswordBtn"
+                    style="margin-top:14px; width:100%; background:#00e0ff; color:#000; font-weight:600; border-radius:8px; padding:12px; font-size:1.1rem;">Change
+                    Password</button>
+            </div>
+            <button type="button" id="closeForgot"
+                style="margin-top:14px; background:#00e0ff; color:#000; width:100%; border-radius:8px; padding:10px;">Cancel</button>
+        </form>
+    </div>
+
+    
+    <div id="registerModal"
+        style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.7); z-index:2000; align-items:center; justify-content:center;">
+        <form id="registerForm"
+            style="background:linear-gradient(135deg,#fff 60%,#e6f7ff 100%); box-shadow:0 0 30px #00e0ff33; padding:36px 28px; border-radius:18px; max-width:400px; margin:auto; border:2px solid #00e0ff; position:relative; overflow-y:auto; max-height:90vh;"
+            enctype="multipart/form-data">
+            <button type="button" id="registerThemeToggle" class="theme-toggle" aria-label="Toggle theme"
+                style="position:absolute; top:18px; right:18px; font-size:22px; background:none; border:none; color:#00e0ff;"><i
+                    class="fa-solid fa-moon"></i></button>
+            <h2
+                style="color:#00e0ff; text-align:center; margin-bottom:18px; font-size:2rem; font-weight:600; letter-spacing:1px;">
+                Create Account</h2>
+            <div class="input-box">
+                <label for="regProfilePic" style="color:#156064; font-weight:500;">Profile Picture (optional)</label>
+                <input type="file" id="regProfilePic" accept="image/*"
+                    style="background:#f7fafd; color:#222; border:1px solid #cce7f7;" />
+            </div>
+            <div class="input-box">
+                <label for="regName" style="color:#156064; font-weight:500;">Full Name</label>
+                <input type="text" id="regName" placeholder="Your Name" required
+                    style="background:#f7fafd; color:#222; border:1px solid #cce7f7;" />
+            </div>
+            <div class="input-box">
+                <label for="regPhone" style="color:#156064; font-weight:500;">Phone Number</label>
+                <input type="tel" id="regPhone" placeholder="1234567890" pattern="[0-9]{10}" required
+                    style="background:#f7fafd; color:#222; border:1px solid #cce7f7;" />
+            </div>
+            <div class="input-box">
+                <label for="regDob" style="color:#156064; font-weight:500;">Date of Birth</label>
+                <input type="date" id="regDob" style="background:#f7fafd; color:#222; border:1px solid #cce7f7;" />
+            </div>
+            <div class="input-box">
+                <label style="color:#156064; font-weight:500;">Gender</label>
+                <div style="display:flex; gap:18px; margin-top:6px;">
+                    <label style="color:#156064;"><input type="radio" name="regGender" value="Male" required />
+                        Male</label>
+                    <label style="color:#156064;"><input type="radio" name="regGender" value="Female" required />
+                        Female</label>
+                </div>
+            </div>
+            <div class="input-box">
+                <label for="regEmail" style="color:#156064; font-weight:500;">Email</label>
+                <input type="email" id="regEmail" required
+                    style="background:#f7fafd; color:#222; border:1px solid #cce7f7;" />
+            </div>
+            <div class="input-box">
+                <label for="regPassword" style="color:#156064; font-weight:500;">Password</label>
+                <div style="position:relative;">
+                    <input type="password" id="regPassword" required
+                        style="background:#f7fafd; color:#222; border:1px solid #cce7f7; width:100%;" />
+                    <button type="button" id="toggleRegisterPassword" aria-label="Show/Hide password"
+                        style="position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; color:#00e0ff; font-size:18px; cursor:pointer;"><i
+                            class="fa-regular fa-eye"></i></button>
+                </div>
+            </div>
+            <div class="input-box">
+                <label for="regConfirmPassword" style="color:#156064; font-weight:500;">Confirm Password</label>
+                <input type="password" id="regConfirmPassword" required
+                    style="background:#f7fafd; color:#222; border:1px solid #cce7f7;" />
+            </div>
+            <div class="input-box">
+                <label for="regLinkedin" style="color:#156064; font-weight:500;">LinkedIn ID (optional)</label>
+                <input type="text" id="regLinkedin" placeholder="linkedin.com/in/yourid"
+                    style="background:#f7fafd; color:#222; border:1px solid #cce7f7;" />
+            </div>
+            <div class="input-box">
+                <label for="regGithub" style="color:#156064; font-weight:500;">GitHub ID (optional)</label>
+                <input type="text" id="regGithub" placeholder="github.com/yourid"
+                    style="background:#f7fafd; color:#222; border:1px solid #cce7f7;" />
+            </div>
+            <div class="input-box">
+                <label for="regAddress" style="color:#156064; font-weight:500;">Address</label>
+                <textarea id="regAddress" rows="2"
+                    style="background:#f7fafd; color:#222; border:1px solid #cce7f7;"></textarea>
+            </div>
+            <button type="submit"
+                style="margin-top:18px; width:100%; background:#00e0ff; color:#000; font-weight:600; border-radius:8px; padding:12px; font-size:1.1rem;">Register</button>
+            <button type="button" id="scrollRegisterBottom"
+                style="position:fixed; right:32px; bottom:32px; background:#00e0ff; color:#000; border-radius:50%; width:44px; height:44px; font-size:1.5rem; box-shadow:0 2px 8px #00e0ff55; border:none; cursor:pointer; z-index:10; display:none;"
+                title="Scroll to bottom"><i class="fa-solid fa-arrow-down"></i></button>
+            <button type="button" id="closeRegister"
+                style="margin-top:10px; background:#00e0ff; color:#000; width:100%; border-radius:8px; padding:10px;">Cancel</button>
+        </form>
+    </div>
+
+
+<script src="main.js"></script>
+
+   
+</body>
+
+</html>

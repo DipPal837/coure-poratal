@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <style>
+        .add-cart-btn.added {
+            background: #00c853 !important;
+            color: #fff !important;
+            border-color: #00c853 !important;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #d32f2f;
+            color: #fff;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .courses-section {
+            margin: 40px auto 0 auto;
+            max-width: 1100px;
+            position: relative;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-rows: repeat(4, 1fr);
+            row-gap: 32px;
+        }
+
+        .courses-row {
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            padding: 18px 0;
+            scroll-behavior: smooth;
+        }
+
+        .course-card {
+            background: linear-gradient(135deg, #fff 60%, #e6f7ff 100%);
+            border-radius: 16px;
+            padding: 26px 18px;
+            min-width: 220px;
+            max-width: 220px;
+            box-shadow: 0 0 18px #00e0ff33;
+            color: #222;
+            text-align: left;
+            border: 2px solid #00e0ff;
+            flex: 0 0 auto;
+            position: relative;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .course-card:hover {
+            transform: translateY(-6px) scale(1.04);
+            box-shadow: 0 0 30px #00e0ff99;
+        }
+
+        .course-card h3 {
+            color: #00e0ff;
+            margin-bottom: 8px;
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        .course-card p {
+            font-size: 0.97rem;
+            margin-bottom: 10px;
+            color: #156064;
+        }
+
+        .course-card .price {
+            color: #d32f2f;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .course-card .enroll-btn {
+            margin-top: 10px;
+            background: #00e0ff;
+            color: #000;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .course-card .enroll-btn:hover {
+            background: #156064;
+            color: #fff;
+        }
+
+        .scroll-arrow-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #00e0ff;
+            color: #000;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: 0 2px 8px #00e0ff55;
+            opacity: 0.85;
+        }
+
+        .scroll-arrow-btn.left {
+            left: -24px;
+        }
+
+        .scroll-arrow-btn.right {
+            right: -24px;
+        }
+
+        .scroll-arrow-btn:active {
+            background: #156064;
+            color: #fff;
+        }
+
+        @media (max-width: 1100px) {
+            .courses-section {
+                max-width: 98vw;
+            }
+
+            .course-card {
+                min-width: 170px;
+                max-width: 170px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .courses-section {
+                max-width: 98vw;
+            }
+
+            .course-card {
+                min-width: 150px;
+                max-width: 150px;
+            }
+
+            .scroll-arrow-btn.left {
+                left: 0;
+            }
+
+            .scroll-arrow-btn.right {
+                right: 0;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .courses-section {
+                max-width: 100vw;
+                padding: 0 2vw;
+            }
+
+            .courses-grid {
+                row-gap: 18px;
+            }
+
+            .course-card {
+                min-width: 120px;
+                max-width: 120px;
+                font-size: 0.85rem;
+            }
+
+            .course-card h3 {
+                font-size: 1rem;
+            }
+
+            .scroll-arrow-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .courses-section {
+                padding: 0 1vw;
+            }
+
+            .course-card {
+                min-width: 90px;
+                max-width: 90px;
+                font-size: 0.7rem;
+            }
+
+            .course-card h3 {
+                font-size: 0.85rem;
+            }
+        }
+
+        .theme-toggle {
+            font-size: 22px;
+            cursor: pointer;
+            margin-left: 18px;
+            color: #00e0ff;
+            background: none;
+            border: none;
+        }
+
+        .theme-toggle:hover {
+            color: #00ff99;
+        }
+
+        .scroll-btn {
+            position: fixed;
+            right: 32px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #00e0ff;
+            color: #000;
+            font-size: 1.5rem;
+            box-shadow: 0 2px 8px #00e0ff55;
+            border: none;
+            cursor: pointer;
+            z-index: 1001;
+            display: none;
+        }
+
+        #scrollTopBtn {
+            bottom: 90px;
+        }
+
+        #scrollDownBtn {
+            bottom: 32px;
+        }
+
+        body.light-mode {
+            background: linear-gradient(270deg, #f4f4f4, #d9faff, #ffffff, #e6f7ff);
+            color: #222;
+        }
+
+        body.light-mode .navbar {
+            background: #fff;
+            border-bottom: 2px solid #00e0ff;
+        }
+
+        body.light-mode .brand {
+            color: #00796b;
+        }
+
+        body.light-mode .profile-name {
+            color: #222;
+        }
+
+        body.light-mode .portal-box {
+            background: #f7fafd;
+            color: #222;
+        }
+
+        body.light-mode #profileModal .modal-content {
+            background: #f7fafd;
+            color: #222;
+        }
+    </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Course Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        body {
+            background: linear-gradient(270deg, #001f1f, #002f3f, #001010);
+            color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            width: 100vw;
+            background: rgba(0, 0, 0, 0.92);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 16px;
+            z-index: 100;
+            border-bottom: 2px solid #00e0ff;
+            flex-wrap: wrap;
+        }
+
+        .navbar .brand-toggle-wrap {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        @media (max-width: 700px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 12px 6px;
+            }
+
+            .navbar .brand-toggle-wrap {
+                margin-bottom: 10px;
+            }
+
+            .navbar .profile,
+            .navbar .logout-btn {
+                margin-top: 8px;
+            }
+
+            .main-content .portal-box {
+                padding: 18px;
+                max-width: 98vw;
+            }
+        }
+
+        .navbar .brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00ff99;
+            letter-spacing: 1px;
+        }
+
+        .navbar .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .navbar .profile-img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #00e0ff;
+        }
+
+        .navbar .profile-name {
+            color: #fff;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 80vh;
+            padding-top: 40px;
+        }
+
+        .portal-box {
+            background: rgba(0, 255, 150, 0.08);
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0, 255, 150, 0.2);
+        }
+
+        h1 {
+            color: #00ff99;
+            margin-bottom: 20px;
+        }
+
+        .logout-btn {
+            margin-top: 30px;
+            padding: 12px 24px;
+            background: #00e0ff;
+            color: #000;
+            border-radius: 8px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #000;
+            color: #00ff99;
+            border: 1px solid #00e0ff;
+        }
+
+        /* Profile Modal */
+        #profileModal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #profileModal .modal-content {
+            background: #222;
+            color: #fff;
+            border-radius: 16px;
+            padding: 32px 28px;
+            max-width: 400px;
+            margin: auto;
+            box-shadow: 0 0 30px #00e0ff33;
+            border: 2px solid #00e0ff;
+            position: relative;
+        }
+
+        #profileModal .profile-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #00e0ff;
+            margin-bottom: 10px;
+        }
+
+        #profileModal .close-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: none;
+            border: none;
+            color: #00e0ff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        #profileModal .edit-btn {
+            margin-top: 18px;
+            background: #00e0ff;
+            color: #000;
+            border-radius: 8px;
+            padding: 10px 18px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #profileModal .edit-btn:hover {
+            background: #000;
+            color: #00ff99;
+            border: 1px solid #00e0ff;
+        }
+
+        #editProfileSection {
+            display: none;
+            margin-top: 18px;
+        }
+
+        #editProfileSection input,
+        #editProfileSection textarea {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #00e0ff;
+            background: #111;
+            color: #fff;
+        }
+
+        #editProfileSection button {
+            background: #00e0ff;
+            color: #000;
+            border-radius: 8px;
+            padding: 8px 16px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #editProfileSection button:hover {
+            background: #000;
+            color: #00ff99;
+            border: 1px solid #00e0ff;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="brand-toggle-wrap">
+            <div class="brand"><i class="fa-solid fa-graduation-cap"></i> NeoLearn Portal</div>
+            <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme"><i
+                    class="fa-solid fa-moon"></i></button>
+        </div>
+        <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin:0 auto;">
+            <button class="cart-icon" id="cartIcon" title="View Cart"
+                style="position:relative; background:none; border:none; font-size:1.7rem; color:#00e0ff; cursor:pointer; margin-right:10px;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count" id="cartCount" style="display:none;">0</span>
+            </button>
+            <button class="logout-btn" id="navbarLogoutBtn"
+                style="margin:0; padding:8px 10px; border-radius:50%; width:40px; height:40px; display:flex; align-items:center; justify-content:center; font-size:1.3rem;"
+                title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+            <div class="profile" id="profileNav" style="margin-left:8px;">
+                <img src="" alt="Profile" class="profile-img" id="navProfileImg" />
+                <span class="profile-name" id="navProfileName">User</span>
+            </div>
+        </div>
+    </nav>
+    <button id="scrollTopBtn" class="scroll-btn" title="Scroll to top"><i class="fa-solid fa-arrow-up"></i></button>
+    <button id="scrollDownBtn" class="scroll-btn" title="Scroll to bottom"><i
+            class="fa-solid fa-arrow-down"></i></button>
+    <div class="main-content">
+        <div class="portal-box">
+            <h1>Welcome, <span id="userName">User</span>!</h1>
+            <p>You are successfully enrolled. Enjoy your learning journey.</p>
+        </div>
+        <div style="width:100%; max-width:600px; margin:24px auto 0 auto; text-align:center;">
+            <input type="text" id="courseSearch" placeholder="Search courses..." style="width:70%; padding:10px 16px; border-radius:8px; border:2px solid #00e0ff; font-size:1.1rem;">
+            <button id="searchBtn" style="padding:10px 18px; border-radius:8px; border:none; background:#00e0ff; color:#000; font-weight:600; font-size:1.1rem; margin-left:8px; cursor:pointer;">Search</button>
+        </div>
+        <div id="searchMsg" style="text-align:center; color:#d32f2f; font-size:1.1rem; margin-bottom:10px; display:none;"></div>
+        <section class="courses-section">
+            <div class="courses-grid">
+                <div class="courses-row" id="coursesRow1">
+                    <button class="scroll-arrow-btn left" data-row="1" title="Scroll left"><i
+                            class="fa-solid fa-chevron-left"></i></button>
+                    <button class="scroll-arrow-btn right" data-row="1" title="Scroll right"><i
+                            class="fa-solid fa-chevron-right"></i></button>
+                    <div class="course-card">
+                        <h3>Full Stack Web Development</h3>
+                        <p>HTML, CSS, JS, Node.js, MongoDB</p>
+                        <div class="price"><span style="text-decoration:line-through; color:#888;">₹499</span> ₹49</div>
+                        <button class="enroll-btn">Enroll</button>
+                        <button class="add-cart-btn"
+                            style="margin-left:8px; background:#fff; color:#00e0ff; border:2px solid #00e0ff; border-radius:8px; padding:8px 12px; font-weight:600; cursor:pointer;">Add
+                            to Cart <i class="fa-solid fa-cart-plus"></i></button>
+                    </div>
+                    <div class="course-card">
+                        <h3>Java Programming</h3>
+                        <p>OOP, Collections, Spring Boot</p>
+                        <div class="price"><span style="text-decoration:line-through; color:#888;">₹499</span> ₹49</div>
+                        <button class="enroll-btn">Enroll</button>
+                        <button class="add-cart-btn"
+                            style="margin-left:8px; background:#fff; color:#00e0ff; border:2px solid #00e0ff; border-radius:8px; padding:8px 12px; font-weight:600; cursor:pointer;">Add
+                            to Cart <i class="fa-solid fa-cart-plus"></i></button>
+                    </div>
+                    <div class="course-card">
+                        <h3>Python for Beginners</h3>
+                        <p>Syntax, Loops, Functions</p>
+                        <div class="price"><span style="text-decoration:line-through; color:#888;">₹499</span> ₹49</div>
+                        <button class="enroll-btn">Enroll</button>
+                        <button class="add-cart-btn"
+                            style="margin-left:8px; background:#fff; color:#00e0ff; border:2px solid #00e0ff; border-radius:8px; padding:8px 12px; font-weight:600; cursor:pointer;">Add
+                            to Cart <i class="fa-solid fa-cart-plus"></i></button>
+                    </div>
+                    <div class="course-card">
+                        <h3>Android App Dev</h3>
+                        <p>Kotlin, UI, Firebase</p>
+                        <div class="price"><span style="text-decoration:line-through; color:#888;">₹499</span> ₹49</div>
+                        <button class="enroll-btn">Enroll</button>
+                        <button class="add-cart-btn"
+                            style="margin-left:8px; background:#fff; color:#00e0ff; border:2px solid #00e0ff; border-radius:8px; padding:8px 12px; font-weight:600; cursor:pointer;">Add
+                            to Cart <i class="fa-solid fa-cart-plus"></i></button>
+                    </div>
+                    <div class="course-card">
+                        <h3>SQL & Databases</h3>
+                        <p>MySQL, Queries, Joins</p>
+                        <div class="price"><span style="text-decoration:line-through; color:#888;">₹499</span> ₹49</div>
+                        <button class="enroll-btn">Enroll</button>
+                    </div>
+                </div>
+                <div class="courses-row" id="coursesRow2">
+                    <button class="scroll-arrow-btn left" data-row="2" title="Scroll left"><i
+                            class="fa-solid fa-chevron-left"></i></button>
+                    <button class="scroll-arrow-btn right" data-row="2" title="Scroll right"><i
+                            class="fa-solid fa-chevron-right"></i></button>
+                    <div class="course-card">
+                        <h3>Business Analytics</h3>
+                        <p>Excel, Tableau, Dashboards</p>
+                        <div class="price"><span style="text-decoration:line-through; color:#888;">₹499</span> ₹49</div>
+                        <button class="enroll-btn">Enroll</button>
+                        <button class="add-cart-btn"
+                            style="margin-left:8px; background:#fff; color:#00e0ff; border:2px solid #00e0ff; border-radius:8px; padding:8px 12px; font-weight:600; cursor:pointer;">Add
+                            to Cart <i class="fa-solid fa-cart-plus"></i></button>
+                    </div>
+                    <div class="course-card">
+                        <h3>Digital Marketing</h3>
+                        <p>SEO, SEM, Social Media</p>
+                        <div class="price"><span style="text-decoration:line-through; color:#888;">₹499</span> ₹49</div>
+                        <button class="enroll-btn">Enroll</button>
+                        <button class="add-cart-btn"
+                            style="margin-left:8px; background:#fff; color:#00e0ff; border:2px solid #00e0ff; border-radius:8px; padding:8px 12px; font-weight:600; cursor:pointer;">Add
+                            to Cart <i class="fa-solid fa-cart-plus"></i></button>
+                    </div>
+                    <div class="course-card">
+                        <h3>UI/UX Design</h3>
+                        <p>Figma, Prototyping, Design Systems</p>
+                        <div class="price"><span style="text-decoration:line-through; color:#888;">₹499</span> ₹49</div>
+                        <button class="enroll-btn">Enroll</button>
+                        <button class="add-cart-btn"
+                            style="margin-left:8px; background:#fff; color:#00e0ff; border:2px solid #00e0ff; border-radius:8px; padding:8px 12px; font-weight:600; cursor:pointer;">Add
+                            to Cart <i class="fa-solid fa-cart-plus"></i></button>
+                    </div>
+                    <div class="course-card">
+                        <h3>Cloud Computing</h3>
+                        <p>AWS, Azure, GCP Basics</p>
+                        <div class="price"><span style="text-decoration:line-through; color:#888;">₹499</span> ₹49</div>
+                        <button class="enroll-btn">Enroll</button>
+                        <button class="add-cart-btn"
+                            style="margin-left:8px; background:#fff; color:#00e0ff; border:2px solid #00e0ff; border-radius:8px; padding:8px 12px; font-weight:600; cursor:pointer;">Add
+                            to Cart <i class="fa-solid fa-cart-plus"></i></button>
+                    </div>
+                    <div class="course-card">
+                        <h3>PHP & Web Apps</h3>
+                        <p>Laravel, Forms, Auth</p>
+                        <div class="price"><span style="text-decoration:line-through; color:#888;">₹499</span> ₹49</div>
+                        <button class="enroll-btn">Enroll</button>
+                    </div>
+                </div>
+                <div class="courses-row" id="coursesRow3">
+                    <button class="scroll-arrow-btn left" data-row="3" title="Scroll left"><i
+                            class="fa-solid fa-chevron-left"></i></button>
+                    <button class="scroll-arrow-btn right" data-row="3" title="Scroll right"><i
+                            class="fa-solid fa-chevron-right"></i></button>
+                    <div class="course-card">
+                        <h3>JavaScript Essentials</h3>
+                        <p>ES6, DOM, Events</p>
+                        <div class="price"><span style="text-decoration:line-through; color:#888;">₹499</span> ₹49</div>
+                        <button class="enroll-btn">Enroll</button>
+                        <button class="add-cart-btn"
+                            style="margin-left:8px; background:#fff; color:#00e0ff; border:2px solid #00e0ff; border-radius:8px; padding:8px 12px; font-weight:600; cursor:pointer;">Add
+                            to Cart <i class="fa-solid fa-cart-plus"></i></button>
+                    </div>
+                    <div class="course-card">
+                        <h3>SQL & Databases</h3>
+                        <p>MySQL, Queries, Joins</p>
+                        <div class="price"><span style="text-decoration:line-through; color:#888;">₹499</span> ₹49</div>
+                        <button class="enroll-btn">Enroll</button>
+                        <button class="add-cart-btn"
+                            style="margin-left:8px; background:#fff; color:#00e0ff; border:2px solid #00e0ff; border-radius:8px; padding:8px 12px; font-weight:600; cursor:pointer;">Add
+                            to Cart <i class="fa-solid fa-cart-plus"></i></button>
+                    </div>
+                    <div class="course-card">
+                        <h3>DevOps Basics</h3>
+                        <p>CI/CD, Docker, Jenkins</p>
+                        <div class="price"><span style="text-decoration:line-through; color:#888;">₹499</span> ₹49</div>
+                        <button class="enroll-btn">Enroll</button>
+                        <button class="add-cart-btn"
+                            style="margin-left:8px; background:#fff; color:#00e0ff; border:2px solid #00e0ff; border-radius:8px; padding:8px 12px; font-weight:600; cursor:pointer;">Add
+                            to Cart <i class="fa-solid fa-cart-plus"></i></button>
+                    </div>
+                    <div class="course-card">
+                        <h3>AI Fundamentals</h3>
+                        <p>Neural Nets, NLP, Vision</p>
+                        <div class="price"><span style="text-decoration:line-through; color:#888;">₹499</span> ₹49</div>
+                        <button class="enroll-btn">Enroll</button>
+                        <button class="add-cart-btn"
+                            style="margin-left:8px; background:#fff; color:#00e0ff; border:2px solid #00e0ff; border-radius:8px; padding:8px 12px; font-weight:600; cursor:pointer;">Add
+                            to Cart <i class="fa-solid fa-cart-plus"></i></button>
+                    </div>
+                    <div class="course-card">
+                        <h3>Bootstrap & CSS</h3>
+                        <p>Responsive, Flexbox, Grid</p>
+                        <div class="price"><span style="text-decoration:line-through; color:#888;">₹499</span> ₹49</div>
+                        <button class="enroll-btn">Enroll</button>
+                    </div>
+                    <div class="course-card">
+                        <h3>Git & Version Control</h3>
+                        <p>Branching, Merging, GitHub</p>
+                        <div class="price"><span style="text-decoration:line-through; color:#888;">₹499</span> ₹49</div>
+                        <button class="enroll-btn">Enroll</button>
+                    </div>
+                </div>
+                <div class="courses-row" id="coursesRow4">
+                    <button class="scroll-arrow-btn left" data-row="4" title="Scroll left"><i
+                            class="fa-solid fa-chevron-left"></i></button>
+                    <button class="scroll-arrow-btn right" data-row="4" title="Scroll right"><i
+                            class="fa-solid fa-chevron-right"></i></button>
+                    <div class="course-card">
+                        <h3>C++ Programming</h3>
+                        <p>STL, OOP, Algorithms</p>
+                        <div class="price"><span style="text-decoration:line-through; color:#888;">₹499</span> ₹49</div>
+                        <button class="enroll-btn">Enroll</button>
+                        <button class="add-cart-btn"
+                            style="margin-left:8px; background:#fff; color:#00e0ff; border:2px solid #00e0ff; border-radius:8px; padding:8px 12px; font-weight:600; cursor:pointer;">Add
+                            to Cart <i class="fa-solid fa-cart-plus"></i></button>
+                    </div>
+                    <div class="course-card">
+                        <h3>Mobile App UI</h3>
+                        <p>Flutter, Dart, Widgets</p>
+                        <div class="price"><span style="text-decoration:line-through; color:#888;">₹499</span> ₹49</div>
+                        <button class="enroll-btn">Enroll</button>
+                        <button class="add-cart-btn"
+                            style="margin-left:8px; background:#fff; color:#00e0ff; border:2px solid #00e0ff; border-radius:8px; padding:8px 12px; font-weight:600; cursor:pointer;">Add
+                            to Cart <i class="fa-solid fa-cart-plus"></i></button>
+                    </div>
+                    <div class="course-card">
+                        <h3>Business Analytics</h3>
+                        <p>Excel, Tableau, Dashboards</p>
+                        <div class="price"><span style="text-decoration:line-through; color:#888;">₹499</span> ₹49</div>
+                        <button class="enroll-btn">Enroll</button>
+                    </div>
+                    <div class="course-card">
+                        <h3>PHP & Web Apps</h3>
+                        <p>Laravel, Forms, Auth</p>
+                        <div class="price"><span style="text-decoration:line-through; color:#888;">₹499</span> ₹49</div>
+                        <button class="enroll-btn">Enroll</button>
+                        <button class="add-cart-btn"
+                            style="margin-left:8px; background:#fff; color:#00e0ff; border:2px solid #00e0ff; border-radius:8px; padding:8px 12px; font-weight:600; cursor:pointer;">Add
+                            to Cart <i class="fa-solid fa-cart-plus"></i></button>
+                    </div>
+                    <div class="course-card">
+                        <h3>Blockchain Basics</h3>
+                        <p>Crypto, Smart Contracts</p>
+                        <div class="price"><span style="text-decoration:line-through; color:#888;">₹499</span> ₹49</div>
+                        <button class="enroll-btn">Enroll</button>
+                    </div>
+                    <div class="course-card">
+                        <h3>Digital Marketing</h3>
+                        <p>SEO, SEM, Social Media</p>
+                        <div class="price"><span style="text-decoration:line-through; color:#888;">₹499</span> ₹49</div>
+                        <button class="enroll-btn">Enroll</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <!-- Profile Modal -->
+    <div id="profileModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeProfileModal"><i class="fa-solid fa-xmark"></i></button>
+            <img src="" alt="Profile" class="profile-img" id="modalProfileImg" />
+            <h2 id="modalProfileName" style="color:#00e0ff; margin-bottom:10px; font-size:1.3rem;"></h2>
+            <div id="modalProfileDetails" style="text-align:left; font-size:1rem; margin-bottom:10px;"></div>
+            <button class="edit-btn" id="editProfileBtn">Edit Profile</button>
+            <form id="editProfileSection">
+                <input type="text" id="editName" placeholder="Full Name" />
+                <input type="tel" id="editPhone" placeholder="Phone Number" />
+                <input type="date" id="editDob" placeholder="Date of Birth" />
+                <input type="text" id="editLinkedin" placeholder="LinkedIn ID" />
+                <input type="text" id="editGithub" placeholder="GitHub ID" />
+                <textarea id="editAddress" rows="2" placeholder="Address"></textarea>
+                <button type="submit">Save Changes</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        // Course search logic
+        const courseSearch = document.getElementById('courseSearch');
+        const searchMsg = document.getElementById('searchMsg');
+        courseSearch.addEventListener('input', function() {
+            const val = courseSearch.value.trim().toLowerCase();
+            let found = false;
+            document.querySelectorAll('.course-card').forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                if (!val || title.includes(val)) {
+                    card.style.display = '';
+                    found = true;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            if (!found && val) {
+                searchMsg.textContent = 'No course found for "' + val + '"';
+                searchMsg.style.display = 'block';
+            } else {
+                searchMsg.style.display = 'none';
+            }
+        });
+        // ...existing code...
+        // Add to cart button logic for each course card
+        // Cart count update
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const cartCount = document.getElementById('cartCount');
+            if (cart.length > 0) {
+                cartCount.textContent = cart.length;
+                cartCount.style.display = 'flex';
+            } else {
+                cartCount.style.display = 'none';
+            }
+        }
+        // Initial update
+        updateCartCount();
+        // Add to cart button logic for each course card
+        function updateAddCartButtons() {
+            document.querySelectorAll('.add-cart-btn').forEach(btn => {
+                const card = btn.closest('.course-card');
+                const title = card.querySelector('h3').textContent;
+                let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+                if (cart.find(c => c.title === title)) {
+                    btn.classList.add('added');
+                    btn.innerHTML = 'Added <i class="fa-solid fa-check"></i>';
+                } else {
+                    btn.classList.remove('added');
+                    btn.innerHTML = 'Add to Cart <i class="fa-solid fa-cart-plus"></i>';
+                }
+            });
+        }
+        updateAddCartButtons();
+        document.querySelectorAll('.add-cart-btn').forEach(btn => {
+            const card = btn.closest('.course-card');
+            const title = card.querySelector('h3').textContent;
+            btn.addEventListener('click', function (e) {
+                const price = card.querySelector('.price').textContent;
+                const desc = card.querySelector('p') ? card.querySelector('p').textContent : '';
+                let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+                if (!cart.find(c => c.title === title)) {
+                    cart.push({ title, price, desc });
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    updateCartCount();
+                    updateAddCartButtons();
+                }
+            });
+        });
+        // Listen for storage changes (removal from add-to-cart.html)
+        window.addEventListener('storage', function (e) {
+            if (e.key === 'cart') {
+                updateCartCount();
+                updateAddCartButtons();
+            }
+        });
+        // Improved course row scroll buttons
+        function setupRowScroll(rowId) {
+            const row = document.getElementById(rowId);
+            const leftBtn = row.querySelector('.scroll-arrow-btn.left');
+            const rightBtn = row.querySelector('.scroll-arrow-btn.right');
+            leftBtn.addEventListener('click', function () {
+                row.scrollBy({ left: -300, behavior: 'smooth' });
+            });
+            rightBtn.addEventListener('click', function () {
+                row.scrollBy({ left: 300, behavior: 'smooth' });
+            });
+        }
+        setupRowScroll('coursesRow1');
+        setupRowScroll('coursesRow2');
+        setupRowScroll('coursesRow3');
+        setupRowScroll('coursesRow4');
+        // Theme toggle logic
+        const themeToggle = document.getElementById('themeToggle');
+        function setTheme(mode) {
+            if (mode === 'light') {
+                document.body.classList.add('light-mode');
+            } else {
+                document.body.classList.remove('light-mode');
+            }
+            localStorage.setItem('portalTheme', mode);
+            themeToggle.innerHTML = mode === 'light' ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+        }
+        const savedTheme = localStorage.getItem('portalTheme') || 'dark';
+        setTheme(savedTheme);
+        themeToggle.addEventListener('click', () => {
+            const mode = document.body.classList.contains('light-mode') ? 'dark' : 'light';
+            setTheme(mode);
+        });
+        // Scroll buttons logic
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        const scrollDownBtn = document.getElementById('scrollDownBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 200) scrollTopBtn.style.display = 'block';
+            else scrollTopBtn.style.display = 'none';
+            if (window.innerHeight + window.scrollY < document.body.scrollHeight - 100) scrollDownBtn.style.display = 'block';
+            else scrollDownBtn.style.display = 'none';
+        });
+        scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        scrollDownBtn.addEventListener('click', () => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }));
+        function logout() {
+            localStorage.removeItem('loggedInUser');
+            sessionStorage.removeItem('loggedInUser');
+            window.location.href = 'main.html';
+        }
+        document.getElementById('navbarLogoutBtn').addEventListener('click', logout);
+        // Check if user is logged in
+        let loggedInEmail = localStorage.getItem('loggedInUser') || sessionStorage.getItem('loggedInUser');
+        if (!loggedInEmail) {
+            window.location.href = 'main.html';
+        }
+        // Get user info from localStorage
+        let users = JSON.parse(localStorage.getItem('users') || '[]');
+        let user = users.find(u => u.email === loggedInEmail);
+        // Set navbar profile
+        if (user) {
+            document.getElementById('userName').textContent = user.name || user.email;
+            document.getElementById('navProfileName').textContent = user.name || user.email;
+            document.getElementById('navProfileImg').src = user.profilePic || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(user.name || user.email);
+        }
+        // Profile modal logic
+        const profileNav = document.getElementById('profileNav');
+        const profileModal = document.getElementById('profileModal');
+        const closeProfileModal = document.getElementById('closeProfileModal');
+        const modalProfileImg = document.getElementById('modalProfileImg');
+        const modalProfileName = document.getElementById('modalProfileName');
+        const modalProfileDetails = document.getElementById('modalProfileDetails');
+        const editProfileBtn = document.getElementById('editProfileBtn');
+        const editProfileSection = document.getElementById('editProfileSection');
+        profileNav.addEventListener('click', function () {
+            if (!user) return;
+            profileModal.style.display = 'flex';
+            modalProfileImg.src = user.profilePic || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(user.name || user.email);
+            modalProfileName.textContent = user.name || user.email;
+            let details = '';
+            details += `<strong>Email:</strong> ${user.email}<br/>`;
+            details += `<strong>Phone:</strong> ${user.phone}<br/>`;
+            details += `<strong>Date of Birth:</strong> ${user.dob || '-'}<br/>`;
+            details += `<strong>Gender:</strong> ${user.gender || '-'}<br/>`;
+            if (user.linkedin) details += `<strong>LinkedIn:</strong> <a href='https://${user.linkedin}' target='_blank' style='color:#00e0ff;'>${user.linkedin}</a><br/>`;
+            if (user.github) details += `<strong>GitHub:</strong> <a href='https://${user.github}' target='_blank' style='color:#00e0ff;'>${user.github}</a><br/>`;
+            details += `<strong>Address:</strong> ${user.address || '-'}<br/>`;
+            modalProfileDetails.innerHTML = details;
+            editProfileSection.style.display = 'none';
+        });
+        closeProfileModal.addEventListener('click', function () {
+            profileModal.style.display = 'none';
+        });
+        editProfileBtn.addEventListener('click', function () {
+            if (!user) return;
+            editProfileSection.style.display = 'block';
+            document.getElementById('editName').value = user.name || '';
+            document.getElementById('editPhone').value = user.phone || '';
+            document.getElementById('editDob').value = user.dob || '';
+            document.getElementById('editLinkedin').value = user.linkedin || '';
+            document.getElementById('editGithub').value = user.github || '';
+            document.getElementById('editAddress').value = user.address || '';
+        });
+        editProfileSection.addEventListener('submit', function (e) {
+            e.preventDefault();
+            user.name = document.getElementById('editName').value.trim();
+            user.phone = document.getElementById('editPhone').value.trim();
+            user.dob = document.getElementById('editDob').value;
+            user.linkedin = document.getElementById('editLinkedin').value.trim();
+            user.github = document.getElementById('editGithub').value.trim();
+            user.address = document.getElementById('editAddress').value.trim();
+            localStorage.setItem('users', JSON.stringify(users));
+            // Update UI
+            document.getElementById('userName').textContent = user.name || user.email;
+            document.getElementById('navProfileName').textContent = user.name || user.email;
+            modalProfileName.textContent = user.name || user.email;
+            let details = '';
+            details += `<strong>Email:</strong> ${user.email}<br/>`;
+            details += `<strong>Phone:</strong> ${user.phone}<br/>`;
+            details += `<strong>Date of Birth:</strong> ${user.dob || '-'}<br/>`;
+            details += `<strong>Gender:</strong> ${user.gender || '-'}<br/>`;
+            if (user.linkedin) details += `<strong>LinkedIn:</strong> <a href='https://${user.linkedin}' target='_blank' style='color:#00e0ff;'>${user.linkedin}</a><br/>`;
+            if (user.github) details += `<strong>GitHub:</strong> <a href='https://${user.github}' target='_blank' style='color:#00e0ff;'>${user.github}</a><br/>`;
+            details += `<strong>Address:</strong> ${user.address || '-'}<br/>`;
+            modalProfileDetails.innerHTML = details;
+            editProfileSection.style.display = 'none';
+        });
+        // ...existing code...
+        // Cart icon click: open add-to-cart.html in new tab
+        document.getElementById('cartIcon').addEventListener('click', function () {
+            window.open('add-to-cart.html', '_blank');
+        });
+    </script>
+</body>
+
+</html>
